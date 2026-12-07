@@ -1,0 +1,88 @@
+﻿<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explora oportunidades laborales y fortalece tus habilidades con Conecta Empleo.">
+<title>Conecta Empleo</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="#inicio"><span class="mark" aria-hidden="true">↗</span> Conecta Empleo</a>
+<nav aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#ofertas">Ofertas</a><a href="#guardados">Guardados</a><a href="#perfil">Perfil</a></nav>
+</div></header>
+<main id="contenido" tabindex="-1">
+<div class="hero" id="inicio"><div class="wrap hero-inner">
+<div><p class="eyebrow">Tu desarrollo profesional</p><h1 id="page-title">Mi primera<br>oportunidad</h1><p id="intro">Encuentra prácticas y empleos que se ajustan a tu formación.</p></div>
+<div class="hero-art" aria-hidden="true"><i></i><i></i><i></i><b>↗</b></div>
+</div></div>
+<div class="wrap workspace">
+<nav class="routes" aria-label="Rutas profesionales">
+<a href="#primer-empleo" data-route="primer-empleo">Primer empleo</a><a href="#experiencia" data-route="experiencia">Con experiencia</a><a href="#transicion" data-route="transicion">Cambio de sector</a>
+</nav>
+<p id="feedback" class="feedback" role="status"></p>
+<noscript><p>Activa JavaScript para usar los filtros, guardar ofertas y explorar las tres rutas.</p></noscript>
+<section id="primer-empleo" class="route" aria-label="Primer empleo">
+<form id="search" class="panel fields">
+<label>Experiencia<select name="experience"><option>Sin experiencia</option><option>Todas</option><option>Con experiencia</option></select></label>
+<label>Modalidad<select name="mode"><option>Todas</option><option>Híbrida</option><option>Remota</option></select></label>
+<button>Buscar</button>
+</form>
+<h2 tabindex="-1">Ofertas para ti</h2>
+<p id="empty" hidden>No hay ofertas de ejemplo con estos filtros. Prueba otra modalidad.</p>
+<article class="panel offer" id="practica" data-mode="Híbrida">
+<p class="tag">Sin experiencia</p><h3>Practicante de sistemas</h3><p>Empresa Nova · Híbrida</p>
+<p>Requisito: estudiante · Cierre: 20 de diciembre</p>
+<div class="actions"><button class="secondary" data-details="practica">Ver requisitos</button><button data-save="practica">Guardar</button></div>
+</article>
+<section class="panel assistant">
+<div class="section-heading"><h2>Asistente IA</h2><span class="tag">Simulación</span></div>
+<div data-ai-body="student"><p>¿Qué habilidades necesitas para esta oferta?</p><div class="actions"><button data-result="student-result">Ver sugerencias</button><button class="secondary" data-edit="profile">Editar perfil</button></div>
+<div id="student-result" class="result" hidden><p id="student-interest" hidden></p><p>Para la práctica de sistemas, refuerza la resolución de incidencias y el manejo de hojas de cálculo. Puedes revisar el motivo en los requisitos de la oferta.</p><div class="actions"><button class="secondary" data-details="practica">Consultar oferta de ejemplo</button><button class="secondary" data-dismiss="student-result">Descartar sugerencia</button></div></div></div>
+<button class="plain" data-ai="student" aria-pressed="true">Desactivar IA</button>
+</section>
+<section class="panel"><h2>Cursos sugeridos</h2><details><summary>Explorar cursos</summary><ul><li>Fundamentos de soporte técnico</li><li>Hojas de cálculo para organizar incidencias</li></ul></details></section>
+</section>
+<section id="experiencia" class="route" aria-label="Con experiencia" hidden>
+<div class="comparison">
+<article class="panel offer"><p class="tag">Híbrida</p><h2>Analista senior</h2><dl><dt>Sueldo</dt><dd>S/ 3,500</dd><dt>Modalidad</dt><dd>Híbrida</dd><dt>Ubicación</dt><dd>Lima</dd><dt>Beneficio</dt><dd>Capacitación</dd></dl><button class="secondary" data-details="analista">Ver requisitos</button></article>
+<article class="panel offer"><p class="tag">Remota</p><h2>Líder de proyectos</h2><dl><dt>Sueldo</dt><dd>S/ 4,800</dd><dt>Modalidad</dt><dd>Remota</dd><dt>Ubicación</dt><dd>Perú</dd><dt>Beneficio</dt><dd>Horario flexible</dd></dl><button class="secondary" data-details="lider">Ver requisitos</button></article>
+</div>
+<section class="panel assistant">
+<div class="section-heading"><h2>Asistente IA</h2><span class="tag">Simulación</span></div>
+<div data-ai-body="professional"><p>Ordena ofertas según tus preferencias. Tú decides si postular.</p>
+<details id="criteria"><summary>Ajustar criterios</summary><div class="fields">
+<label>Sueldo mínimo<select id="salary"><option value="0">Cualquiera</option><option value="3500">S/ 3,500</option><option value="4500">S/ 4,500</option></select></label>
+<label>Modalidad<select id="work-mode"><option>Cualquiera</option><option>Híbrida</option><option>Remota</option></select></label>
+<label>Ubicación<select id="location"><option>Cualquiera</option><option>Lima</option><option>Todo el Perú</option></select></label>
+</div></details>
+<button id="recommend">Ver recomendaciones</button><p class="result" id="recommendation" hidden></p></div>
+<button class="plain" data-ai="professional" aria-pressed="true">Desactivar IA</button>
+</section>
+<section class="panel"><h2>Mis postulaciones</h2><p class="muted">Seguimiento de ejemplo</p><ul id="applications" class="list"></ul></section>
+</section>
+<section id="transicion" class="route" aria-label="Cambio de sector" hidden>
+<section class="panel"><h2>Mis habilidades</h2><p id="skills"></p><button class="secondary" data-edit="skills">Editar habilidades</button></section>
+<section class="panel assistant">
+<div class="section-heading"><h2>Asistente IA</h2><span class="tag">Simulación</span></div>
+<div data-ai-body="transition"><p>Sector compatible: <strong id="sector"></strong></p>
+<div class="actions"><button data-result="explanation">Ver explicación</button><button class="secondary" data-edit="preferences">Cambiar preferencias</button><button class="plain" id="dismiss-sector">Descartar sugerencia</button></div>
+<p class="result" id="explanation" hidden></p></div>
+<button class="plain" data-ai="transition" aria-pressed="true">Desactivar IA</button>
+</section>
+<article class="panel offer"><h2 id="transition-job"></h2><p id="transition-requirement"></p><div class="actions"><button class="secondary" id="transition-details">Ver requisitos</button><button id="transition-save">Guardar</button></div></article>
+<section class="panel"><h2>Fortalece tus habilidades</h2><p id="transition-course"></p><details><summary>Ver curso</summary><p id="course-description"></p></details></section>
+<section class="panel"><details><summary>Privacidad: controla tus datos</summary><p>El prototipo guarda tus preferencias, tus ofertas y tus postulaciones de ejemplo en este navegador. Puedes borrar esos datos desde el perfil.</p><button class="secondary" data-edit="profile">Abrir perfil</button></details></section>
+</section>
+<section hidden id="guardados" class="panel"><h2 tabindex="-1">Ofertas guardadas</h2><div id="saved"></div></section>
+</div>
+</main>
+<footer><div class="wrap"><strong>Conecta Empleo</strong><span>Prototipo · Ofertas y cursos de ejemplo</span></div></footer>
+<dialog id="dialog" aria-labelledby="dialog-title">
+<form id="dialog-form"><h2 id="dialog-title"></h2><div id="dialog-content"></div><div class="actions" id="dialog-actions"><button type="button" class="secondary" id="close-dialog">Cerrar</button><button id="confirm-dialog" hidden>Guardar cambios</button></div></form>
+</dialog>
+</body></html>
+
